@@ -1,113 +1,264 @@
+/* Peter Hu | Violinist — main stylesheet */
+:root {
+    --cream: #fff5e1;
+    --paper: #fffaf0;
+    --white: #ffffff;
+    --walnut: #603913;
+    --brown: #755a3b;
+    --gold: #c6a15b;
+    --ink: #333333;
+    --line: #dfd0b5;
+    --shadow: 0 5px 20px rgba(96, 57, 19, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    font-family: 'Georgia', serif;
-    line-height: 1.6;
+    margin: 0;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    background: var(--cream);
+    color: var(--ink);
+}
+img { max-width: 100%; }
+a { color: var(--walnut); }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+section { scroll-margin-top: 24px; }
+.skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    padding: 10px;
+    background: var(--white);
+    transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Header and navigation */
+.site-header {
+    background: var(--white);
+    color: var(--walnut);
+    padding: 55px 20px;
+    text-align: center;
+}
+.site-header h1 {
+    margin: 0;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.15;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+.site-header p {
+    margin: 8px 0 0;
+    font-size: 18px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+.site-nav {
+    background: var(--brown);
+    padding: 12px 16px;
+}
+.site-nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 36px;
     margin: 0;
     padding: 0;
-    background: #fff5e1;
-    color: #333;
-}
-
-header {
-    background: #ffffff;
-    color: #603913;
-    padding: 40px 20px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 60px;
-    margin: 0;
-}
-
-header p {
-    font-size: 20px;
-    margin: 5px 0 0;
-}
-
-nav {
-    background: #755a3b;
-    text-align: center;
-}
-
-nav ul {
     list-style: none;
-    padding: 0;
-    margin: 0;
 }
-
-nav ul li {
-    display: inline;
-    margin: 0 1rem;
-}
-
-nav ul li a {
-    color: #fff;
+.site-nav a {
+    display: inline-block;
+    color: var(--white);
     text-decoration: none;
+    letter-spacing: 0.5px;
+    padding: 3px 0;
+    transition: color 0.25s ease;
+}
+.site-nav a:hover { color: #ffe0a3; text-decoration: underline; }
+
+/* Slideshow */
+.hero {
+    background: #f4ead7;
+    text-align: center;
+}
+.hero-frame {
+    position: relative;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+.hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.6s ease;
+}
+.hero-frame img.fade-out { opacity: 0; }
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 18px;
+    background: rgba(48, 28, 12, 0.88);
+    color: white;
+    font-size: 14px;
+}
+.slideshow-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+}
+.slideshow-controls button {
+    font: inherit;
+    color: var(--walnut);
+    background: transparent;
+    border: 1px solid var(--brown);
+    border-radius: 5px;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+.slideshow-controls button:hover { background: var(--brown); color: white; }
+#slideCount { min-width: 48px; font-size: 14px; }
+
+/* Content sections */
+main > section {
+    width: calc(100% - 40px);
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: var(--paper);
+    border-left: 5px solid var(--brown);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+#bio { border-left-color: var(--walnut); }
+#contact { border-left-color: #8a6b47; }
+.eyebrow {
+    margin: 0 0 3px;
+    color: var(--brown);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+h2 {
+    margin: 0 0 25px;
+    color: var(--walnut);
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+h2::after {
+    content: '';
+    display: block;
+    width: 55px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: var(--gold);
+}
+#bio > p:not(.eyebrow) { margin: 0 0 20px; line-height: 1.9; }
+#bio > p:last-child { margin-bottom: 0; }
+
+/* Achievements */
+.achievement-list { margin: 0; padding: 0; list-style: none; }
+.achievement {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+.achievement:first-child { padding-top: 0; }
+.achievement:last-child { border-bottom: 0; padding-bottom: 0; }
+.year {
+    flex-shrink: 0;
+    padding: 7px 15px;
+    border-radius: 5px;
+    background: var(--brown);
+    color: white;
     font-weight: bold;
 }
+.achievement h3 { margin: 0; color: var(--walnut); font-size: 20px; }
+.achievement p { margin: 4px 0 0; }
 
-section {
-    padding: 2rem;
-    margin: 50px 0;
-    max-width: 800px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+/* Performances and repertoire */
+.performance h3, .repertoire-group h3 {
+    margin: 0 0 8px;
+    color: var(--walnut);
+    font-size: 21px;
 }
+.performance p { margin: 6px 0; }
+.performance .performance-date { color: var(--brown); font-size: 14px; margin-bottom: 12px; }
+.repertoire-group h3 { font-size: 17px; }
+.repertoire-group p { margin-bottom: 0; }
+.video-container { width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; overflow: hidden; border-radius: 10px; }
+.video-container iframe { width: 100%; height: 100%; border: 0; }
 
-section#bio {
-    background: rgba(255, 245, 225, 0.9);
-    border-left: 5px solid #603913;
+/* Gallery */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
 }
-
-section#achievements {
-    background: rgba(255, 245, 225, 0.8);
-    border-left: 5px solid #755a3b;
+.photo-gallery figure { margin: 0; min-width: 0; }
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+    background: #f4ead7;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
 }
+.photo-gallery img:hover { transform: scale(1.03); }
+.photo-gallery figcaption { margin-top: 8px; color: var(--brown); text-align: center; font-size: 14px; }
 
-section#contact {
-    background: rgba(255, 245, 225, 0.7);
-    border-left: 5px solid #8a6b47;
-}
-
-footer {
-    text-align: center;
-    padding: 1rem 0;
-    background: #603913;
-    color: #fff;
-}
-
-footer p {
-    margin: 0;
-}
-
-h2 {
-    font-family: 'Merriweather', serif;
-    color: #603913;
-}
-
-ul {
-    list-style: none;
-    padding: 0;
-}
-
-ul li {
-    background: url('violin-icon.png') no-repeat left center; /* Add a violin icon image here */
-    padding-left: 40px;
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-}
-
-a {
-    color: #603913;
+/* Contact and footer */
+.contact-section { text-align: center; }
+.contact-section h2::after { margin-right: auto; margin-left: auto; }
+.contact-section p:not(.eyebrow) { margin-bottom: 22px; }
+.contact-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    background: var(--brown);
+    color: white;
     text-decoration: none;
+    transition: background 0.3s ease;
 }
+.contact-button:hover { background: var(--walnut); text-decoration: none; }
+footer { padding: 35px 20px; background: var(--walnut); color: white; text-align: center; }
+footer p { margin: 8px 0; }
+footer a { color: white; }
+.footer-name { font-size: 20px; }
 
-a:hover {
-    text-decoration: underline;
+/* Phones */
+@media (max-width: 600px) {
+    .site-header { padding: 35px 15px; }
+    .site-header h1 { font-size: 42px; }
+    .site-nav ul { gap: 6px 20px; }
+    .site-nav a { font-size: 14px; }
+    .hero-frame { height: 400px; }
+    main > section { width: calc(100% - 30px); margin: 35px auto; padding: 25px 20px; }
+    h2 { font-size: 28px; }
+    .achievement { gap: 15px; }
+    .achievement h3 { font-size: 17px; }
+    .year { padding: 6px 10px; font-size: 14px; }
+    .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .photo-gallery img { height: 180px; }
 }
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }

@@ -3,182 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peter Hu - Violinist</title>
+    <meta name="description" content="Peter Hu, violinist. Biography, achievements, performances, and musical photographs.">
+    <meta name="theme-color" content="#fff5e1">
+    <title>Peter Hu | Violinist</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <header>
+<body id="top">
+    <a class="skip-link" href="#bio">Skip to main content</a>
+
+    <header class="site-header">
         <h1>Peter Hu</h1>
         <p>Violinist</p>
     </header>
 
-    <div class="hero">
-  <img id="rotatingImage" src="IMG20240713223530.jpg">
-</div>
-
-<style>
-.hero {
-  width: 100%;
-  height: 800px;
-  overflow: hidden;
-}
-
-.hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.6s ease;
-}
-.fade-out {
-  opacity: 0;
-}
-.fade-in {
-  opacity: 1;
-}
-</style>
-
-<script>
-const images = [
-  "ismi2024-peter-rhea.jpg",
-  "IMG20250712220031.jpg", 
-  "IMG20250712221034.jpg",
-];
-
-const img = document.getElementById("rotatingImage");
-let index = 0;
-
-function rotateImage() {
-  img.classList.add("fade-out");
-
-  setTimeout(() => {
-    index = (index + 1) % images.length;
-    img.src = images[index];
-
-    img.classList.remove("fade-out");
-    img.classList.add("fade-in");
-
-    setTimeout(() => {
-      img.classList.remove("fade-in");
-    }, 600);
-
-  }, 300);
-}
-
-setInterval(rotateImage, 3000);
-</script>
-        
-        
-    <!-- <div class="gallery" id="gallery">
-    <img src="https://picsum.photos/400/300?1">
-    <img src="https://picsum.photos/400/300?2">
-    <img src="https://picsum.photos/400/300?3">
-    <img src="https://picsum.photos/400/300?4">
-    <img src="https://picsum.photos/400/300?5">
-    <img src="https://picsum.photos/400/300?6">
-    <img src="https://picsum.photos/400/300?7">
-    <img src="https://picsum.photos/400/300?8">
-    </div>
-
-    <script>
-    const images = [
-    "https://picsum.photos/400/300?11",
-    "https://picsum.photos/400/300?12",
-    "https://picsum.photos/400/300?13",
-    "https://picsum.photos/400/300?14",
-    "https://picsum.photos/400/300?15",
-    "https://picsum.photos/400/300?16"
-    ];
-
-    const gallery = document.getElementById("gallery");
-    const slots = gallery.querySelectorAll("img");
-
-    function shuffleImage() {
-    const index = Math.floor(Math.random() * slots.length);
-    const newImg = images[Math.floor(Math.random() * images.length)];
-    const el = slots[index];
-
-    el.classList.add("fade-out");
-
-    setTimeout(() => {
-        el.src = newImg;
-        el.classList.remove("fade-out");
-        el.classList.add("fade-in");
-
-        setTimeout(() => {
-        el.classList.remove("fade-in");
-        }, 500);
-
-    }, 300);
-    }
-
-    // run shuffle every 1 second
-    setInterval(shuffleImage, 1000);
-    </script> -->
-
-    <nav>
+    <nav class="site-nav" aria-label="Main navigation">
         <ul>
-            <li><a href="#bio">Bio</a></li>
+            <li><a href="#bio">Biography</a></li>
             <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#performances">Performances</a></li>
+            <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
-    
-    <section id="bio">
-        <h2>Bio</h2>
-        <p>Born in Columbus, Ohio in January of 2014, Peter began studying the violin in Dallas, Texas at age eight in 2022 with Dr. Rhea Edelman, at the Suzuki Music Institude of Dallas, and quickly distinguishing himself from his peers through his musical sensitivity and natural command of the instrument. In 2023, one year after he started his journey, he received the Honorable Mention prize in the Elementary Division of the Dallas Music Teachers Association Competition. The following year, he was awarded 1st Prize in the same division, reflecting his continued artistic growth and dedication.
 
-        In 2025, Peter was named the winner of the concerto competition at University of Texas' International Summer Music Institude (ISMI), leading to a performance of the Haydn Violin Concerto in G Major (Hob.VIIa:4) with the ISMI String Orchestra, under the baton of Clay Couturiaux.
+    <main>
+        <div class="hero" aria-label="Photograph slideshow">
+            <div class="hero-frame">
+                <img id="rotatingImage" src="IMG20240713223530.jpg" alt="Peter at the International Summer Music Institute in 2024" width="1536" height="2048" fetchpriority="high">
+                <p id="slideCaption" class="slide-caption">International Summer Music Institute · 2024</p>
+            </div>
+            <div class="slideshow-controls" aria-label="Slideshow controls">
+                <button type="button" id="previousSlide" aria-label="Previous photograph">&#8592;</button>
+                <span id="slideCount" aria-hidden="true">1 / 6</span>
+                <button type="button" id="nextSlide" aria-label="Next photograph">&#8594;</button>
+                <button type="button" id="pauseSlide">Pause</button>
+            </div>
+        </div>
 
-        He currently studies with distinguished violin pedagogue, Prof. Simon James. Under his guidance, he has developed a strong technical foundation, refined tonal production, and an increasingly mature interpretive and expressive voices. Previously, Peter also studied with other respected pedagogues Prof. Julia Bushkova and Dr. Dina Nesterenko at University of North Texas.
+        <section id="bio">
+            <p class="eyebrow">The Musician</p>
+            <h2>Biography</h2>
+            <p>Born in Columbus, Ohio, in January 2014, Peter began studying the violin in Dallas, Texas, at the age of eight in 2022 with Dr. Rhea Edelman at the Suzuki Music Institute of Dallas. He quickly distinguished himself through his musical sensitivity and natural command of the instrument.</p>
+            <p>In 2023, one year after beginning his musical journey, he received Honorable Mention in the Elementary Division of the Dallas Music Teachers Association Competition. The following year, he was awarded First Prize in the same division, reflecting his continued artistic growth and dedication.</p>
+            <p>In 2025, Peter won the concerto competition at the International Summer Music Institute (ISMI), leading to a performance of Haydn's Violin Concerto in G Major (Hob. VIIa:4) with the ISMI String Orchestra, under the baton of Clay Couturiaux.</p>
+            <p>Peter currently studies with violin pedagogue Prof. Simon James. Under his guidance, he has developed a strong technical foundation, refined tonal production, and an increasingly mature interpretive voice. Previously, Peter also studied with Prof. Julia Bushkova and Dr. Dina Nesterenko at the University of North Texas.</p>
+            <p>Committed to disciplined practice and artistic excellence, he approaches his studies with focus, curiosity, and determination. As he continues to expand his repertoire and musical understanding, he aspires to deepen both his technical mastery and expressive range.</p>
+            <p>Beyond music, Peter enjoys origami and other creative activities, which reflect the patience, precision, and thoughtful craftsmanship that characterize his violin playing.</p>
+        </section>
 
-        Committed to disciplined practice and artistic excellence, he approaches his studies with focus, curiosity, and determination. As he continues to expand his repertoire and musical understanding, he aspires to deepen both his technical mastery and expressive range.
+        <section id="achievements">
+            <p class="eyebrow">Musical Milestones</p>
+            <h2>Achievements</h2>
+            <ol class="achievement-list">
+                <li class="achievement"><span class="year">2026</span><div><h3>Qualified for the First Round</h3><p>Kocian International Violin Competition</p></div></li>
+                <li class="achievement"><span class="year">2025</span><div><h3>First Prize</h3><p>International Summer Music Institute<br>Concerto Competition</p></div></li>
+                <li class="achievement"><span class="year">2024</span><div><h3>Audience Choice Prize</h3><p>International Summer Music Institute<br>Concerto Competition</p></div></li>
+                <li class="achievement"><span class="year">2024</span><div><h3>First Prize</h3><p>Dallas Music Teachers Association Competition<br>Elementary Division</p></div></li>
+                <li class="achievement"><span class="year">2023</span><div><h3>Honorable Mention</h3><p>Dallas Music Teachers Association Competition<br>Elementary Division</p></div></li>
+            </ol>
+        </section>
 
-        Beyond his musical pursuits, he enjoys origami and other creative activities, which reflect the same patience, precision, and thoughtful craftsmanship that characterize his violin playing.</p>
-    </section>
-    
-    <section id="achievements">
-    <h2>Achievements</h2>
+        <section id="performances">
+            <p class="eyebrow">On Stage</p>
+            <h2>Performances</h2>
+            <article class="performance">
+                <p class="performance-date">2025 · International Summer Music Institute</p>
+                <h3>Joseph Haydn — Violin Concerto in G Major</h3>
+                <p>Hob. VIIa:4</p>
+                <p>With the ISMI String Orchestra, conducted by Clay Couturiaux.</p>
+                <!-- To add an approved YouTube recording, replace VIDEO_ID below with its actual ID and remove these comment markers.
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Peter Hu — Haydn Violin Concerto" loading="lazy" allowfullscreen></iframe>
+                </div>
+                -->
+            </article>
+        </section>
 
-    <ul>
-        <li>
-			<strong>2026</strong> - Qualified;
-			Kocian International Violin Competition,
-			First Round
-		</li>
-		
-		<li>
-            <strong>2025</strong> — First Prize;
-            International Summer Music Institute,
-            Concerto Competition
-        </li>
+        <section id="repertoire">
+            <p class="eyebrow">Music</p>
+            <h2>Repertoire</h2>
+            <div class="repertoire-group">
+                <h3>Concertos</h3>
+                <p><strong>Joseph Haydn</strong> — Violin Concerto in G Major, Hob. VIIa:4</p>
+            </div>
+            <!-- Add more confirmed repertoire here as it becomes ready to share. -->
+        </section>
 
-        <li>
-            <strong>2024</strong> — Audience Choice Prize;
-            International Summer Music Institute,
-            Concerto Competition
-        </li>
+        <section id="gallery">
+            <p class="eyebrow">Moments in Music</p>
+            <h2>Photo Gallery</h2>
+            <div class="photo-gallery">
+                <figure><img src="IMG_20240127_124257.jpg" alt="Peter holding a Dallas Music Teachers Association First Place award" loading="lazy" width="1431" height="2048"><figcaption>Dallas Music Teachers Association — 2024</figcaption></figure>
+                <figure><img src="IMG20240713223530.jpg" alt="Peter at the International Summer Music Institute" loading="lazy" width="1536" height="2048"><figcaption>International Summer Music Institute — 2024</figcaption></figure>
+                <figure><img src="ismi2024-peter-rhea.jpg" alt="Peter with Rhea Edelman" loading="lazy" width="1536" height="2048"><figcaption>With Rhea Edelman — 2024</figcaption></figure>
+                <figure><img src="IMG20250712220031.jpg" alt="Peter holding his violin at the International Summer Music Institute" loading="lazy" width="2016" height="2048"><figcaption>International Summer Music Institute — 2025</figcaption></figure>
+                <figure><img src="IMG20250712221034.jpg" alt="Peter with a musician at the International Summer Music Institute" loading="lazy" width="2019" height="2048"><figcaption>International Summer Music Institute — 2025</figcaption></figure>
+                <figure><img src="jaime_laredo.jpg" alt="Peter with Jaime Laredo" loading="lazy" width="1034" height="1836"><figcaption>With Jaime Laredo</figcaption></figure>
+            </div>
+        </section>
 
-        <li>
-            <strong>2024</strong> — First Prize;
-            Dallas Music Teachers Association Competition,
-            Elementary Division
-        </li>
+        <section id="contact" class="contact-section">
+            <p class="eyebrow">Get in Touch</p>
+            <h2>Contact</h2>
+            <p>For musical inquiries, performances, and other correspondence:</p>
+            <a class="contact-button" href="mailto:Peterfhu2020@gmail.com">Send an Email</a>
+        </section>
+    </main>
 
-        <li>
-            <strong>2023</strong> — Honorable Mention;
-            Dallas Music Teachers Association Competition,
-            Elementary Division
-        </li>
-    </ul>
-</section>
-    
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>You can reach me at: <a href="mailto:Peterfhu2020@gmail.com">Peterfhu2020@gmail.com</a></p>
-    </section>
-    
     <footer>
+        <p class="footer-name">Peter Hu | Violinist</p>
+        <p><a href="#bio">Biography</a> · <a href="#achievements">Achievements</a> · <a href="#contact">Contact</a> · <a href="#top">Back to top</a></p>
         <p>&copy; 2026 Peter Hu. All rights reserved.</p>
     </footer>
+
+    <script>
+        const slides = [
+            { src: 'IMG20240713223530.jpg', alt: 'Peter at the International Summer Music Institute in 2024', caption: 'International Summer Music Institute · 2024' },
+            { src: 'ismi2024-peter-rhea.jpg', alt: 'Peter with Rhea Edelman', caption: 'With Rhea Edelman · 2024' },
+            { src: 'IMG20250712220031.jpg', alt: 'Peter holding his violin at the International Summer Music Institute', caption: 'International Summer Music Institute · 2025' },
+            { src: 'IMG20250712221034.jpg', alt: 'Peter with a musician at the International Summer Music Institute', caption: 'International Summer Music Institute · 2025' },
+            { src: 'jaime_laredo.jpg', alt: 'Peter with Jaime Laredo', caption: 'With Jaime Laredo' },
+            { src: 'IMG_20240127_124257.jpg', alt: 'Peter holding his First Place award', caption: 'Dallas Music Teachers Association · 2024' }
+        ];
+        const img = document.getElementById('rotatingImage');
+        const caption = document.getElementById('slideCaption');
+        const count = document.getElementById('slideCount');
+        const pause = document.getElementById('pauseSlide');
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let index = 0;
+        let timer;
+        let playing = !motion.matches;
+        let changeToken = 0;
+
+        function showSlide(next) {
+            const token = ++changeToken;
+            index = (next + slides.length) % slides.length;
+            const slide = slides[index];
+            img.classList.add('fade-out');
+            const preload = new Image();
+            const commit = () => {
+                if (token !== changeToken) return;
+                img.src = slide.src;
+                img.alt = slide.alt;
+                caption.textContent = slide.caption;
+                count.textContent = `${index + 1} / ${slides.length}`;
+                img.classList.remove('fade-out');
+            };
+            preload.onload = commit;
+            preload.onerror = () => { if (token === changeToken) img.classList.remove('fade-out'); };
+            preload.src = slide.src;
+        }
+
+        function schedule() {
+            clearInterval(timer);
+            pause.textContent = playing ? 'Pause' : 'Play';
+            if (playing) timer = setInterval(() => showSlide(index + 1), 6000);
+        }
+
+        document.getElementById('previousSlide').addEventListener('click', () => { showSlide(index - 1); schedule(); });
+        document.getElementById('nextSlide').addEventListener('click', () => { showSlide(index + 1); schedule(); });
+        pause.addEventListener('click', () => { playing = !playing; schedule(); });
+        schedule();
+    </script>
 </body>
-</html
+</html>
