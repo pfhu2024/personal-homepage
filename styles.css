@@ -10,22 +10,18 @@ body {
 header {
     background: #ffffff;
     color: #603913;
-    padding-bottom: 100rem;
-    text-align: middle;
-    background-size: cover;
-    background-position: center;
-    font-size: 60000px;
+    padding: 40px 20px;
+    text-align: center;
 }
 
 header h1 {
+    font-size: 60px;
     margin: 0;
-    font-size: 3rem;
-    font-family: 'Merriweather', serif;
 }
 
 header p {
-    margin: 0;
-    font-size: 1.3rem;
+    font-size: 20px;
+    margin: 5px 0 0;
 }
 
 nav {
