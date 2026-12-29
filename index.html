@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Peter Hu, violinist. Biography, achievements, performances, and musical photographs.">
-    <meta name="theme-color" content="#fff5e1">
+    <meta name="theme-color" content="#682329">
     <title>Peter Hu | Violinist</title>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,40 +12,56 @@
     <a class="skip-link" href="#bio">Skip to main content</a>
 
     <header class="site-header">
-        <h1>Peter Hu</h1>
-        <p>Violinist</p>
+        <div class="header-inner">
+            <a class="wordmark" href="#top" aria-label="Peter Hu, home">
+                <span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>Peter Hu</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNavigation">
+                <span class="menu-label">Menu</span>
+                <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <nav class="site-nav" id="mainNavigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#bio">Biography</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#performances">Performances</a></li>
+                    <li><a href="#repertoire">Repertoire</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav class="site-nav" aria-label="Main navigation">
-        <ul>
-            <li><a href="#bio">Biography</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#performances">Performances</a></li>
-            <li><a href="#repertoire">Repertoire</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
     <main>
-        <div class="hero" aria-label="Photograph slideshow">
+        <div class="hero" aria-label="Photograph slideshow" aria-roledescription="carousel">
             <div class="hero-frame">
-                <img id="rotatingImage" src="images/peter-julia-bushkova.jpg" alt="Peter with Prof. Julia Bushkova - 2024" width="1536" height="2048" fetchpriority="high">
-                <p id="slideCaption" class="slide-caption">Peter with Prof. Julia Bushkova - 2024</p>
+                <img id="rotatingImage" src="images/peter-mi-sun-cheong.jpg" alt="Peter with Mi Sun Cheong, Collaborative Pianist" width="1711" height="1738" fetchpriority="high">
             </div>
-            <div class="slideshow-controls" aria-label="Slideshow controls">
-                <button type="button" id="previousSlide" aria-label="Previous photograph">&#8592;</button>
-                <span id="slideCount" aria-hidden="true">1 / 6</span>
-                <button type="button" id="nextSlide" aria-label="Next photograph">&#8594;</button>
-                <button type="button" id="pauseSlide">Pause</button>
+            <div class="hero-intro">
+                <p class="hero-kicker">Violinist</p>
+                <h1>Peter <span>Hu</span></h1>
+                <a class="hero-link" href="#bio">Explore the biography <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="hero-bottom">
+                <p id="slideCaption" class="slide-caption">Peter with Mi Sun Cheong, Collaborative Pianist - 2024</p>
+                <div class="slideshow-controls" aria-label="Slideshow controls">
+                    <button type="button" id="previousSlide" aria-label="Previous photograph">←</button>
+                    <span id="slideCount" aria-hidden="true">1 / 6</span>
+                    <button type="button" id="nextSlide" aria-label="Next photograph">→</button>
+                    <button type="button" id="pauseSlide">Pause</button>
+                </div>
             </div>
         </div>
 
         <section id="bio">
             <p class="eyebrow">The Musician</p>
             <h2>Biography</h2>
+            <div class="section-copy">
             <p>Born in Columbus, Ohio, in January 2014, Peter began studying violin at age eight with Dr. Rhea Edelman at the Suzuki Music Institute of Dallas.</p>
             <p>He currently studies with Prof. Simon James of SFCM. Previously, he studied with Prof. Julia Bushkova and Dr. Dina Nesterenko at the University of North Texas. Outside music, he enjoys origami and other creative activities.</p>
+            </div>
         </section>
 
         <section id="achievements">
@@ -63,6 +79,7 @@
         <section id="performances">
             <p class="eyebrow">On Stage</p>
             <h2>Performances</h2>
+            <div class="performance-grid">
 			<article class="performance">
                 <p class="performance-date">June 2, 2026</p>
                 <h3>Miller Talent Show</h3>
@@ -135,6 +152,7 @@
                 </ul>
                 <a class="recording-link" href="https://youtu.be/umBz99VtUEw?si=sRqFQ9Wvhff2tnrn" target="_blank" rel="noopener noreferrer">Watch recording <span class="visually-hidden">(opens in a new tab)</span></a>
             </article>
+            </div>
         </section>
 
         <section id="repertoire">
@@ -566,17 +584,17 @@
             <h2>Photo Gallery</h2>
             <div class="photo-gallery">
 
-                <figure><img src="images/peter-dmta-award.jpg" alt="DMTA First Place" loading="lazy" width="1291" height="1848"><figcaption>DMTA First Place — 2024</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-dmta-award.jpg" aria-label="Enlarge photograph — DMTA First Place"><img src="images/peter-dmta-award.jpg" alt="DMTA First Place" loading="lazy" width="1291" height="1848"></a><figcaption>DMTA First Place — 2024</figcaption></figure>
 
-                <figure><img src="images/peter-julia-bushkova.jpg" alt="Julia Bushkova" loading="lazy" width="1536" height="2048"><figcaption>Peter with Prof. Julia Bushkova — 2024</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-julia-bushkova.jpg" aria-label="Enlarge photograph — Julia Bushkova"><img src="images/peter-julia-bushkova.jpg" alt="Julia Bushkova" loading="lazy" width="1536" height="2048"></a><figcaption>Peter with Prof. Julia Bushkova — 2024</figcaption></figure>
 
-                <figure><img src="images/peter-rhea-edelman.jpg" alt="Rhea Edelman" loading="lazy" width="1536" height="2048"><figcaption>Peter with Rhea Edelman — 2024</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-rhea-edelman.jpg" aria-label="Enlarge photograph — Rhea Edelman"><img src="images/peter-rhea-edelman.jpg" alt="Rhea Edelman" loading="lazy" width="1536" height="2048"></a><figcaption>Peter with Rhea Edelman — 2024</figcaption></figure>
 
-                <figure><img src="images/peter-mi-sun-cheong.jpg" alt="Mi Sun Cheong, Collaborative Pianist" loading="lazy" width="1711" height="1738"><figcaption>Peter with Mi Sun Cheong, Collaborative Pianist — 2025</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-mi-sun-cheong.jpg" aria-label="Enlarge photograph — Mi Sun Cheong, Collaborative Pianist"><img src="images/peter-mi-sun-cheong.jpg" alt="Mi Sun Cheong, Collaborative Pianist" loading="lazy" width="1711" height="1738"></a><figcaption>Peter with Mi Sun Cheong, Collaborative Pianist — 2025</figcaption></figure>
 
-                <figure><img src="images/peter-clay-couturiaux.jpg" alt="Clay Couturiaux" loading="lazy" width="1719" height="1743"><figcaption>Peter with Clay Couturiaux, Conductor — 2025</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-clay-couturiaux.jpg" aria-label="Enlarge photograph — Clay Couturiaux"><img src="images/peter-clay-couturiaux.jpg" alt="Clay Couturiaux" loading="lazy" width="1719" height="1743"></a><figcaption>Peter with Clay Couturiaux, Conductor — 2025</figcaption></figure>
 
-                <figure><img src="images/peter-jaime-laredo.jpg" alt="Jaime Laredo" loading="lazy" width="1013" height="1800"><figcaption>Peter with Jaime Laredo - 2026</figcaption></figure>
+                <figure><a class="gallery-image" href="images/peter-jaime-laredo.jpg" aria-label="Enlarge photograph — Jaime Laredo"><img src="images/peter-jaime-laredo.jpg" alt="Jaime Laredo" loading="lazy" width="1013" height="1800"></a><figcaption>Peter with Jaime Laredo - 2026</figcaption></figure>
 
             </div>
         </section>
@@ -594,32 +612,38 @@
 
     <footer>
         <p class="footer-name">Peter Hu | Violinist</p>
-        <p>
-            <a href="#bio">Biography</a> ·
-            <a href="#achievements">Achievements</a> ·
-            <a href="#performances">Performances</a> ·
-            <a href="#repertoire">Repertoire</a> ·
-            <a href="#gallery">Gallery</a> ·
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#bio">Biography</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#performances">Performances</a>
+            <a href="#repertoire">Repertoire</a>
+            <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a> ·
             <a href="#top">Back to top</a>
-        </p>
+        </nav>
         <p>&copy; 2026 Peter Hu. All rights reserved.</p>
     </footer>
 
+    <dialog class="gallery-dialog" aria-label="Enlarged photograph">
+        <button class="dialog-close" type="button" aria-label="Close photograph">×</button>
+        <figure>
+            <img class="dialog-image" alt="">
+            <figcaption class="dialog-caption"></figcaption>
+        </figure>
+        <div class="dialog-controls">
+            <button class="dialog-previous" type="button" aria-label="Previous photograph">←</button>
+            <button class="dialog-next" type="button" aria-label="Next photograph">→</button>
+        </div>
+    </dialog>
+
     <script>
         const slides = [
-            { src: 'images/peter-julia-bushkova.jpg', alt: 'Peter with Prof. Julia Bushkova - 2024', caption: 'Peter with Prof. Julia Bushkova - 2024' },
-
-            { src: 'images/peter-rhea-edelman.jpg', alt: 'Peter with Rhea Edelman - 2024', caption: 'Peter with Rhea Edelman - 2024' },
-
             { src: 'images/peter-mi-sun-cheong.jpg', alt: 'Peter with Mi Sun Cheong, Collaborative Pianist - 2024', caption: 'Peter with Mi Sun Cheong, Collaborative Pianist - 2024' },
-
             { src: 'images/peter-clay-couturiaux.jpg', alt: 'Peter with Clay Couturiaux, Conductor - 2025', caption: 'Peter with Clay Couturiaux, Conductor - 2025' },
-
             { src: 'images/peter-jaime-laredo.jpg', alt: 'Peter with Jaime Laredo - 2026', caption: 'Peter with Jaime Laredo - 2026' },
-
-            { src: 'images/peter-dmta-award.jpg', alt: 'Peter holding his DMTA First Place award - 2024', caption: 'Peter holding his DMTA First Place award - 2024' }
-			
+            { src: 'images/peter-dmta-award.jpg', alt: 'Peter holding his DMTA First Place award - 2024', caption: 'Peter holding his DMTA First Place award - 2024' },
+            { src: 'images/peter-julia-bushkova.jpg', alt: 'Peter with Prof. Julia Bushkova - 2024', caption: 'Peter with Prof. Julia Bushkova - 2024' },
+            { src: 'images/peter-rhea-edelman.jpg', alt: 'Peter with Rhea Edelman - 2024', caption: 'Peter with Rhea Edelman - 2024' }
         ];
         const img = document.getElementById('rotatingImage');
         const caption = document.getElementById('slideCaption');
@@ -660,6 +684,59 @@
         document.getElementById('nextSlide').addEventListener('click', () => { showSlide(index + 1); schedule(); });
         pause.addEventListener('click', () => { playing = !playing; schedule(); });
         schedule();
+
+        const menu = document.querySelector('.menu-toggle');
+        const navigation = document.getElementById('mainNavigation');
+        function closeMenu() {
+            menu.setAttribute('aria-expanded', 'false');
+            navigation.classList.remove('is-open');
+        }
+        menu.addEventListener('click', () => {
+            const open = menu.getAttribute('aria-expanded') !== 'true';
+            menu.setAttribute('aria-expanded', String(open));
+            navigation.classList.toggle('is-open', open);
+        });
+        navigation.addEventListener('click', event => {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.site-header')) closeMenu();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+                closeMenu();
+                menu.focus();
+            }
+        });
+
+        const galleryLinks = Array.from(document.querySelectorAll('.gallery-image'));
+        const dialog = document.querySelector('.gallery-dialog');
+        let galleryIndex = 0;
+        function showGalleryPhoto(position) {
+            galleryIndex = (position + galleryLinks.length) % galleryLinks.length;
+            const link = galleryLinks[galleryIndex];
+            const photo = link.querySelector('img');
+            const enlarged = dialog.querySelector('.dialog-image');
+            enlarged.src = link.getAttribute('href');
+            enlarged.alt = photo.alt;
+            dialog.querySelector('.dialog-caption').textContent = link.parentElement.querySelector('figcaption').textContent;
+        }
+        galleryLinks.forEach((link, position) => {
+            link.addEventListener('click', event => {
+                if (typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                showGalleryPhoto(position);
+                dialog.showModal();
+            });
+        });
+        dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+        dialog.querySelector('.dialog-previous').addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
+        dialog.querySelector('.dialog-next').addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));
+        dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') showGalleryPhoto(galleryIndex - 1);
+            if (event.key === 'ArrowRight') showGalleryPhoto(galleryIndex + 1);
+        });
     </script>
 </body>
 </html>
