@@ -172,16 +172,34 @@ h2::after {
 #bio > p:last-child { margin-bottom: 0; }
 
 /* Achievements */
-.achievement-list { margin: 0; padding: 0; list-style: none; }
+.achievement-list { margin: 0; padding: 0 0 0 30px; list-style: none; }
 .achievement {
+    position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 25px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
+    gap: 18px;
+    padding: 0 0 28px;
 }
-.achievement:first-child { padding-top: 0; }
-.achievement:last-child { border-bottom: 0; padding-bottom: 0; }
+.achievement:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    bottom: -20px;
+    width: 2px;
+    background: var(--gold);
+}
+.achievement::after {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+.achievement:last-child { padding-bottom: 0; }
 .year {
     flex-shrink: 0;
     padding: 7px 15px;
@@ -228,19 +246,20 @@ h2::after {
     white-space: nowrap;
     border: 0;
 }
-.repertoire-group + .repertoire-group, .study-list { margin-top: 26px; }
+.repertoire-group + .repertoire-group, .repertoire-dropdown { margin-top: 26px; }
 .repertoire-group h3 { font-size: 19px; }
-.study-list {
+.repertoire-dropdown {
     padding-top: 18px;
     border-top: 1px solid var(--line);
 }
-.study-list summary {
+.repertoire-dropdown summary {
     color: var(--walnut);
     font-size: 19px;
     font-weight: bold;
     cursor: pointer;
 }
-.study-list .repertoire-group { margin-top: 20px; }
+.repertoire-dropdown > .repertoire-list { margin-top: 12px; }
+.repertoire-dropdown .repertoire-group { margin-top: 20px; }
 .video-container { width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; overflow: hidden; border-radius: 10px; }
 .video-container iframe { width: 100%; height: 100%; border: 0; }
 
@@ -267,6 +286,12 @@ h2::after {
 .contact-section { text-align: center; }
 .contact-section h2::after { margin-right: auto; margin-left: auto; }
 .contact-section p:not(.eyebrow) { margin-bottom: 22px; }
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 .contact-button {
     display: inline-block;
     padding: 12px 25px;
@@ -292,6 +317,8 @@ footer a { color: white; }
     main > section { width: calc(100% - 30px); margin: 35px auto; padding: 25px 20px; }
     h2 { font-size: 28px; }
     .achievement { gap: 15px; }
+    .achievement:not(:last-child)::before { top: 18px; bottom: -18px; }
+    .achievement::after { top: 12px; }
     .achievement h3 { font-size: 17px; }
     .year { padding: 6px 10px; font-size: 14px; }
     .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
