@@ -158,6 +158,7 @@ section { scroll-margin-top: 24px; }
     object-position: center 42%;
     transition: opacity 0.35s ease;
 }
+.hero-frame img.performance-photo { object-position: 45% 48%; }
 .hero-frame img.fade-out { opacity: 0; }
 .hero::before {
     content: "";

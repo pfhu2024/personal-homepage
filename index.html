@@ -37,7 +37,7 @@
     <main>
         <div class="hero" aria-label="Photograph slideshow" aria-roledescription="carousel">
             <div class="hero-frame">
-                <img id="rotatingImage" src="images/peter-mi-sun-cheong.jpg" alt="Peter with Mi Sun Cheong, Collaborative Pianist" width="1711" height="1738" fetchpriority="high">
+                <img id="rotatingImage" class="performance-photo" src="images/peter-playing-violin.jpg" alt="Peter playing violin on stage" width="1600" height="900" fetchpriority="high">
             </div>
             <div class="hero-intro">
                 <p class="hero-kicker">Violinist</p>
@@ -45,12 +45,12 @@
                 <a class="hero-link" href="#bio">Explore the biography <span aria-hidden="true">↘</span></a>
             </div>
             <div class="hero-bottom">
-                <p id="slideCaption" class="slide-caption">Peter with Mi Sun Cheong, Collaborative Pianist - 2024</p>
+                <p id="slideCaption" class="slide-caption">Peter performing on violin</p>
                 <div class="slideshow-controls" aria-label="Slideshow controls">
                     <button type="button" id="previousSlide" aria-label="Previous photograph">←</button>
-                    <span id="slideCount" aria-hidden="true">1 / 6</span>
+                    <span id="slideCount" aria-hidden="true">1 / 7</span>
                     <button type="button" id="nextSlide" aria-label="Next photograph">→</button>
-                    <button type="button" id="pauseSlide">Pause</button>
+                    <button type="button" id="pauseSlide">Play</button>
                 </div>
             </div>
         </div>
@@ -80,6 +80,15 @@
             <p class="eyebrow">On Stage</p>
             <h2>Performances</h2>
             <div class="performance-grid">
+            <article class="performance">
+                <p class="performance-date"><time datetime="2026-07-10">July 10, 2026</time></p>
+                <h3>ISMI Honors Recital</h3>
+                <ul class="performance-pieces">
+                    <li>Fritz Kreisler — Recitativo and Scherzo</li>
+                </ul>
+                <a class="recording-link" href="https://www.youtube.com/watch?v=SAeO86hGrIM" target="_blank" rel="noopener noreferrer">Watch recording <span class="visually-hidden">(opens in a new tab)</span></a>
+            </article>
+
 			<article class="performance">
                 <p class="performance-date">June 2, 2026</p>
                 <h3>Miller Talent Show</h3>
@@ -638,6 +647,7 @@
 
     <script>
         const slides = [
+            { src: 'images/peter-playing-violin.jpg', alt: 'Peter playing violin on stage', caption: 'Peter performing on violin', performancePhoto: true },
             { src: 'images/peter-mi-sun-cheong.jpg', alt: 'Peter with Mi Sun Cheong, Collaborative Pianist - 2024', caption: 'Peter with Mi Sun Cheong, Collaborative Pianist - 2024' },
             { src: 'images/peter-clay-couturiaux.jpg', alt: 'Peter with Clay Couturiaux, Conductor - 2025', caption: 'Peter with Clay Couturiaux, Conductor - 2025' },
             { src: 'images/peter-jaime-laredo.jpg', alt: 'Peter with Jaime Laredo - 2026', caption: 'Peter with Jaime Laredo - 2026' },
@@ -649,10 +659,9 @@
         const caption = document.getElementById('slideCaption');
         const count = document.getElementById('slideCount');
         const pause = document.getElementById('pauseSlide');
-        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let index = 0;
         let timer;
-        let playing = !motion.matches;
+        let playing = false;
         let changeToken = 0;
 
         function showSlide(next) {
@@ -665,6 +674,7 @@
                 if (token !== changeToken) return;
                 img.src = slide.src;
                 img.alt = slide.alt;
+                img.classList.toggle('performance-photo', Boolean(slide.performancePhoto));
                 caption.textContent = slide.caption;
                 count.textContent = `${index + 1} / ${slides.length}`;
                 img.classList.remove('fade-out');
